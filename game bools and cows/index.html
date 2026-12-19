@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Быки и коровы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Привет</h1>
+    
+    <div class="game">
+        <h1 class="title">Быки и коровы</h1>
+        <div class="rules">
+            Компьютер загадал 4 цифры без повторов.
+            Угадай число! Бык- цифра на своём месте,
+            Корова - цифра есть, но не на своём месте. 
+        </div>
+        <input id="guessInput" class="input" type="text" maxlength="4" placeholder="Введи 4 цифры">
+        <button id="checkBtn" class="btn">Проверить</button>
+        <button id="restartBtn" class="btn">Новая игра</button>
+        
+        <div id="message" class="message"></div>
+        <div id="history" class="history"></div>
+    </div>
+<script src="bools_and_cows.js"></script>
+</body>
+</html>

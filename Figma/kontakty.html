@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prisma — Контакты</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #3d0a5c 0%, #7a1fa2 40%, #a855d8 70%, #c76fe0 100%);
+    min-height: 100vh;
+    color: #fff;
+  }
+
+  /* ===== ШАПКА ===== */
+  header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    width: 90px;
+    height: auto;
+  }
+
+  nav {
+    display: flex;
+    flex: 1;
+    justify-content: space-evenly;
+    margin-left: 15%;
+  }
+
+  nav a {
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    color: #5a1a8a;
+  }
+
+  /* ===== ОСНОВНОЙ БЛОК ===== */
+  .contacts {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 120px 60px 60px;
+  }
+
+  .contacts-info h1 {
+    font-size: 90px;
+    margin-bottom: 50px;
+  }
+
+  .contacts-info p {
+    font-size: 34px;
+    margin-bottom: 40px;
+  }
+
+  .contacts-info a {
+    color: #ffb347;
+    text-decoration: none;
+  }
+
+  .contacts-info a:hover {
+    text-decoration: underline;
+  }
+
+  .map {
+    margin-top: 50px;
+    width: 740px;
+    height: 520px;
+    border: none;
+    border-radius: 30px;
+  }
+
+  /* ===== ФОРМА ===== */
+  .form-card {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 30px;
+    padding: 40px;
+    width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .form-card input,
+  .form-card textarea {
+    width: 100%;
+    padding: 30px 40px;
+    font-size: 28px;
+    border: none;
+    border-radius: 40px;
+    background: #f2f2ee;
+    color: #222;
+    outline: none;
+  }
+
+  .form-card textarea {
+    min-height: 240px;
+    resize: vertical;
+    border-radius: 50px;
+  }
+
+  .form-card input::placeholder,
+  .form-card textarea::placeholder {
+    color: #333;
+  }
+
+  .privacy {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .privacy span {
+    color: #ff4dd2;
+  }
+
+  .submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 30px 50px;
+    font-size: 32px;
+    color: #111;
+    background: linear-gradient(90deg, #ff9ce8, #e88bf5);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .submit-btn:hover {
+    transform: scale(1.02);
+  }
+
+  /* ===== СООБЩЕНИЕ ПОСЛЕ ОТПРАВКИ ===== */
+  .message {
+    display: none;
+    text-align: center;
+    font-size: 28px;
+    color: #fff;
+    background: rgba(122, 31, 162, 0.7);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .message.show {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <img src="img/Star 1.png" alt="Prisma" class="logo">
+    <nav>
+      <a href="glavnaya.html">Главная</a>
+      <a href="kontakty.html">Контакты</a>
+      <a href="o_nas.html">О нас</a>
+      <a href="uslugi.html">Услуги</a>
+    </nav>
+  </header>
+
+  <section class="contacts">
+    <div class="contacts-info">
+      <h1>Контакты</h1>
+      <p>Email: <a href="mailto:artm.chistyakov@mail.ru">artm.chistyakov.00@internet.ru</a></p>
+      <p>Телефон: <a href="tel:+79530000000">+7 (953) 645-00-28</a></p>
+      <p>Адрес: <a href="https://yandex.ru/maps/?text=КВЦ Губернский Кострома" target="_blank">КВЦ Губернский</a></p>
+
+      <!-- Карта: подставь свою ссылку на нужное место -->
+      <iframe class="map"
+        src="https://yandex.ru/maps/?text=КВЦ Губернский Кострома">
+      </iframe>
+    </div>
+
+    <form class="form-card" id="requestForm">
+      <input type="tel" placeholder="Ваш номер телефона* 📱" required>
+      <input type="text" placeholder="Ваше ФИО* 🪪" required>
+      <input type="text" placeholder="Желаемая дата и тариф* 📅" required>
+      <textarea placeholder="Если остались вопросы напишите здесь*"></textarea>
+
+      <p class="privacy">
+        Нажимая на кнопку «отправить» вы <span>соглашаетесь на обработку персональных данных</span> и
+        соглашаетесь с политикой конфиденциальности
+      </p>
+
+      <button type="submit" class="submit-btn">
+        Отправить
+        <span>&#10140;</span>
+      </button>
+
+      <div class="message" id="successMessage">Ваша заявка на рассмотрении</div>
+    </form>
+  </section>
+
+<script>
+    document.getElementById('requestForm').addEventListener('submit', function (event) {
+    event.preventDefault(); 
+    document.getElementById('successMessage').classList.add('show');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

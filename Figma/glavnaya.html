@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prisma — Главная</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(105deg, #8a4bd3 0%, #b57be0 35%, #d9a7f0 55%, #f0b6e8 100%);
+    min-height: 100vh;
+  }
+
+
+  header {
+    position: absolute;      
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;         
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    width: 90px;
+    height: auto;
+  }
+
+  nav {
+    display: flex;
+
+    flex: 1;
+    justify-content: space-evenly;
+    margin-left: 15%;
+  }
+
+  nav a {
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    color: #5a1a8a;
+  }
+
+  .hero {
+    position: relative;
+    margin: 140px 40px 40px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 40px;
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .hero-text {
+    max-width: 45%;
+  }
+
+  .tags {
+    font-size: 26px;
+    color: #f5f0fa;
+    margin-bottom: 30px;
+  }
+
+  .hero-text h1 {
+    font-size: 72px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ffffff, #f48be0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 40px;
+  }
+
+  .place {
+    font-size: 32px;
+    color: #f5f0fa;
+    margin-bottom: 25px;
+  }
+
+  .time {
+    font-size: 44px;
+    font-style: italic;
+    color: #f0a6f0;
+    margin-bottom: 40px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 18px 50px;
+    background: #7a1fa2;
+    color: #fff;
+    font-size: 24px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    background: #9333c9;
+  }
+
+  .hero-img {
+    width: 50%;
+    border-radius: 30px;
+    object-fit: cover;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <img src="img/Star 1.png" alt="Prisma" class="logo">
+    <nav>
+      <a href="glavnaya.html">Главная</a>
+      <a href="kontakty.html">Контакты</a>
+      <a href="o_nas.html">О нас</a>
+      <a href="uslugi.html">Услуги</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="tags">Концерт ● Классный ● Привлекательный</p>
+      <h1>Шоу Газана</h1>
+      <p class="place">На сусанинской площади</p>
+      <p class="time">13:00</p>
+      <button class="btn">Подробнее</button>
+    </div>
+  </section>
+
+</body>
+</html>

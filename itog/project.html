@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Цифровой след и приватность</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --accent: #58a6ff;
+    --accent2: #f78166;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  /* Шапка */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13,17,23,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #21262d;
+  }
+  nav {
+    display: flex; align-items: center; gap: 24px;
+    padding: 14px 0;
+  }
+  .logo { font-weight: 700; font-size: 1.1rem; }
+  .logo span { color: var(--accent2); }
+  nav a.navlink {
+    color: var(--muted); text-decoration: none; font-size: .95rem;
+    transition: color .2s;
+  }
+  nav a.navlink:hover { color: var(--text); }
+  .nav-spacer { flex: 1; }
+
+  /* Герой */
+  .hero { padding: 90px 0 70px; text-align: center; }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2; margin-bottom: 20px;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p {
+    max-width: 640px; margin: 0 auto 30px;
+    color: var(--muted); font-size: 1.1rem;
+  }
+  .btn {
+    display: inline-block; padding: 12px 28px; border-radius: 999px;
+    background: var(--accent); color: #0d1117; font-weight: 600;
+    text-decoration: none; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(88,166,255,.25); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+  /* Секции */
+  section { padding: 60px 0; }
+  section h2 {
+    font-size: 1.8rem; margin-bottom: 12px;
+  }
+  section .lead { color: var(--muted); margin-bottom: 34px; max-width: 720px; }
+  .grid { display: grid; gap: 20px; }
+  .grid.cols3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid #21262d;
+    border-radius: var(--radius); padding: 24px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card h3 { margin-bottom: 10px; font-size: 1.1rem; }
+  .card p { color: var(--muted); font-size: .95rem; }
+  .icon { font-size: 1.8rem; display: block; margin-bottom: 12px; }
+
+  /* Счётчики */
+  .stats { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .stat { text-align: center; padding: 28px 16px; }
+  .stat .num {
+    font-size: 2.4rem; font-weight: 700; color: var(--accent2);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .label { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+
+  /* Типы следов */
+  .trace-type { border-left: 3px solid var(--accent); }
+  .trace-type.passive { border-left-color: var(--accent2); }
+
+  /* Калькулятор */
+  .calc-card { max-width: 640px; margin: 0 auto; }
+  .calc-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0; border-bottom: 1px solid #21262d;
+  }
+  .calc-item:last-of-type { border-bottom: none; }
+  .calc-item span { font-size: .95rem; }
+  .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0; cursor: pointer;
+    background: #30363d; border-radius: 999px; transition: background .2s;
+  }
+  .slider::before {
+    content: ""; position: absolute; width: 20px; height: 20px;
+    left: 3px; top: 3px; background: #fff; border-radius: 50%;
+    transition: transform .2s;
+  }
+  .switch input:checked + .slider { background: var(--accent2); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+  .calc-result {
+    margin-top: 20px; padding: 18px; border-radius: 10px;
+    background: #1c2128; font-size: 1rem;
+  }
+  .calc-result b { color: var(--accent2); }
+
+  /* Чек-лист */
+  .checklist { list-style: none; }
+  .checklist li {
+    padding: 14px 16px; margin-bottom: 10px;
+    background: var(--panel); border: 1px solid #21262d; border-radius: 10px;
+    cursor: pointer; user-select: none; transition: border-color .2s;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .checklist li:hover { border-color: var(--accent); }
+  .checklist li .box {
+    width: 22px; height: 22px; border: 2px solid var(--muted);
+    border-radius: 6px; flex-shrink: 0; margin-top: 2px;
+    display: grid; place-items: center; transition: all .2s;
+  }
+  .checklist li.done .box { background: var(--accent); border-color: var(--accent); }
+  .checklist li.done .box::after { content: "✓"; color: #0d1117; font-weight: 700; font-size: .8rem; }
+  .checklist li.done .txt { color: var(--muted); text-decoration: line-through; }
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-bar {
+    height: 8px; background: #21262d; border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 999px; transition: width .3s;
+  }
+  .progress-label { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+
+  /* Аккордеон */
+  details {
+    background: var(--panel); border: 1px solid #21262d;
+    border-radius: 10px; margin-bottom: 12px; overflow: hidden;
+  }
+  details summary {
+    padding: 16px 20px; cursor: pointer; font-weight: 600; list-style: none;
+    position: relative;
+  }
+  details summary::after {
+    content: "+"; position: absolute; right: 20px; top: 50%;
+    transform: translateY(-50%); color: var(--accent); font-size: 1.3rem;
+  }
+  details[open] summary::after { content: "–"; }
+  details .body { padding: 0 20px 16px; color: var(--muted); font-size: .95rem; }
+
+  footer {
+    border-top: 1px solid #21262d; padding: 30px 0;
+    color: var(--muted); font-size: .85rem; text-align: center;
+  }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--accent); color: #0d1117; padding: 12px 22px;
+    border-radius: 999px; font-weight: 600; opacity: 0;
+    transition: all .3s; z-index: 50; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Появление при скролле */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">Дигитал<span>След</span></div>
+      <div class="nav-spacer"></div>
+      <a class="navlink" href="#traces">Виды следов</a>
+      <a class="navlink" href="#stats">Цифры</a>
+      <a class="navlink" href="#calc">Калькулятор</a>
+      <a class="navlink" href="#checklist">Чек-лист</a>
+      <a class="navlink" href="#faq">Вопросы</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero container">
+  <h1>Каждый клик оставляет <em>след</em></h1>
+  <p>Вы оставляете цифровой след сотни раз в день: поиск, покупки, геолокация, лайки.
+     Давайте разберёмся, сколько данных о нас собирают, кому они достаются
+     и как превратить знание о своей приватности в реальную защиту.</p>
+  <a href="#calc" class="btn">Проверить свой след</a>
+  <a href="#checklist" class="btn ghost">Усилить защиту</a>
+</div>
+
+<!-- Виды следов -->
+<section id="traces" class="container">
+  <h2 class="reveal">Каким бывает цифровой след</h2>
+  <p class="lead reveal">Любое действие в сети — это данные. Одни вы оставляете сами и осознанно, другие собираются незаметно, просто потому что вы вышли в интернет.</p>
+  <div class="grid cols3">
+    <div class="card trace-type reveal">
+      <span class="icon">📝</span>
+      <h3>Активный след</h3>
+      <p>То, что вы публикуете сами: посты, комментарии, фото, отзывы, анкеты, резюме. Его легче всего контролировать — и он же чаще всего «работает против» человека.</p>
+    </div>
+    <div class="card trace-type passive reveal">
+      <span class="icon">📡</span>
+      <h3>Пассивный след</h3>
+      <p>IP-адрес, модель устройства, время посещений, cookies, отпечаток браузера. Вы его не создаёте намеренно — его собирают за вас.</p>
+    </div>
+    <div class="card trace-type reveal">
+      <span class="icon">📍</span>
+      <h3>След третьих сторон</h3>
+      <p>Данные от операторов связи, платёжных систем, датчиков умного дома, банковских транзакций. Их сложно увидеть и почти невозможно отозвать.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Цифры -->
+<section id="stats" class="container">
+  <h2 class="reveal">Сколько нас «знают»</h2>
+  <p class="lead reveal">Оценки в разных исследованиях различаются, но порядок величин говорит сам за себя.</p>
+  <div class="stats">
+    <div class="card stat reveal">
+      <div class="num" data-target="79">0</div>
+      <div class="label">% пользователей хотя бы раз проверяли, какие о них данные есть в сети</div>
+    </div>
+    <div class="card stat reveal">
+      <div class="num" data-target="300">0</div>
+      <div class="label">приложений и трекеров в среднем могут иметь доступ к данным одного смартфона</div>
+    </div>
+    <div class="card stat reveal">
+      <div class="num" data-target="40">0</div>
+      <div class="label">% утечек персональных данных в мире так или иначе связаны с человеческим фактором</div>
+    </div>
+    <div class="card stat reveal">
+      <div class="num" data-target="1">0</div>
+      <div class="label">попавшая в сеть фотография может определить геолокацию с точностью до метров — через метаданные EXIF</div>
+    </div>
+  </div>
+</section>
+
+<!-- Калькулятор следа -->
+<section id="calc" class="container">
+  <h2 class="reveal">Мини-калькулятор: что о вас можно узнать</h2>
+  <p class="lead reveal">Отметьте, что к вам относится. Это не диагностика, а наглядная демонстрация: каждая привычка — это канал данных.</p>
+  <div class="card calc-card reveal" id="calcCard">
+    <div class="calc-item"><span>📱 Смартфон почти всегда с геолокацией</span>
+      <label class="switch"><input type="checkbox" data-w="3"><span class="slider"></span></label></div>
+    <div class="calc-item"><span>🛒 Покупаю онлайн в 3+ магазинах</span>
+      <label class="switch"><input type="checkbox" data-w="2"><span class="slider"></span></label></div>
+    <div class="calc-item"><span>🔐 Один и тот же пароль на нескольких сайтах</span>
+      <label class="switch"><input type="checkbox" data-w="4"><span class="slider"></span></label></div>
+    <div class="calc-item"><span>📷 Публикую фото с места работы или учёбы</span>
+      <label class="switch"><input type="checkbox" data-w="3"><span class="slider"></span></label></div>
+    <div class="calc-item"><span>🌐 Пользуюсь публичным Wi-Fi без VPN</span>
+      <label class="switch"><input type="checkbox" data-w="2"><span class="slider"></span></label></div>
+    <div class="calc-item"><span>👍 Нажимаю «разрешить» на запросы доступа приложений, не читая</span>
+      <label class="switch"><input type="checkbox" data-w="3"><span class="slider"></span></label></div>
+    <div class="calc-item"><span>👥 Социальные сети открыты для всех</span>
+      <label class="switch"><input type="checkbox" data-w="2"><span class="slider"></span></label></div>
+    <div class="calc-result" id="calcResult">Включите хотя бы один переключатель, чтобы увидеть оценку.</div>
+  </div>
+</section>
+
+<!-- Чек-лист -->
+<section id="checklist" class="container">
+  <h2 class="reveal">Чек-лист цифровой гигиены</h2>
+  <p class="lead reveal">Нажимайте на пункты, чтобы отметить выполненные. Прогресс сохранится в браузере.</p>
+  <div class="progress-wrap reveal">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">Выполнено 0 из 6</div>
+  </div>
+  <ul class="checklist reveal" id="checklistEl">
+    <li><span class="box"></span><span class="txt">Установлен менеджер паролей, у каждого сервиса — свой пароль</span></li>
+    <li><span class="box"></span><span class="txt">Включена двухфакторная аутентификация в почте и основных аккаунтах</span></li>
+    <li><span class="box"></span><span class="txt">Проверены настройки приватности в соцсетях и права приложений на телефоне</span></li>
+    <li><span class="box"></span><span class="txt">Запрошены данные о себе у крупных сервисов (право на доступ по закону о персональных данных)</span></li>
+    <li><span class="box"></span><span class="txt">Геолокация и доступ к фото отключены там, где они не нужны</span></li>
+    <li><span class="box"></span><span class="txt">Старые аккаунты, которыми не пользуюсь, удалены или обезличены</span></li>
+  </ul>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="container">
+  <h2 class="reveal">Частые вопросы</h2>
+  <div class="reveal">
+    <details>
+      <summary>Можно ли полностью удалить цифровой след?</summary>
+      <div class="body">Полностью — практически нет. Реалистичная цель — сократить след и держать под контролем то, что вы публикуете сами. Часть данных (бэкапы, архивы, утечки) уже не отозвать.</div>
+    </details>
+    <details>
+      <summary>Чем вообще опасен цифровой след?</summary>
+      <div class="body">Главные риски: фишинг и таргетированный мошеннический звонок, построенные на ваших данных; взлом аккаунтов через ответы на «секретные вопросы»; вычисление расписания и места жительства; дифференцированные цены и манипуляции рекламой.</div>
+    </details>
+    <details>
+      <summary>Инкогнито-режим делает меня невидимым?</summary>
+      <div class="body">Нет. Он лишь не сохраняет историю на вашем устройстве. Провайдер, сайты и рекламные сети по-прежнему видят ваш трафик и IP-адрес.</div>
+    </details>
+    <details>
+      <summary>Что такое отпечаток браузера?</summary>
+      <div class="body">Это совокупность параметров: шрифты, разрешение экрана, версия браузера, часовой пояс, плагины. Их комбинация почти уникальна, поэтому вас можно опознать даже без cookies.</div>
+    </details>
+    <details>
+      <summary>Какие законы защищают мои данные?</summary>
+      <div class="body">В России действует ФЗ-152 «О персональных данных», в ЕС — GDPR, который даёт право запросить копию своих данных, потребовать их удаление и отозвать согласие на обработку.</div>
+    </details>
+  </div>
+</section>
+
+<div class="toast" id="toast">Готово!</div>
+
+<footer>
+  <div class="container">Учебный проект «ДигиталСлед». Цифры приведены как ориентировочные и не являются статистикой конкретной организации.</footer>
+</footer>
+
+<script>
+  // Появление секций при скролле
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+  }, { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Анимация счётчиков
+  const numIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting || e.target.dataset.done) return;
+      e.target.dataset.done = "1";
+      const target = +e.target.dataset.target, dur = 1200, t0 = performance.now();
+      (function tick(t) {
+        const p = Math.min((t - t0) / dur, 1);
+        e.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }, { threshold: .5 });
+  document.querySelectorAll(".num").forEach(el => numIO.observe(el));
+
+  // Калькулятор следа
+  const result = document.getElementById("calcResult");
+  document.querySelectorAll("#calcCard input").forEach(cb =>
+    cb.addEventListener("change", () => {
+      const score = [...document.querySelectorAll("#calcCard input:checked")]
+        .reduce((s, c) => s + (+c.dataset.w), 0);
+      let msg;
+      if (score === 0) msg = "Отличный старт — но проверьте ещё раз, всё ли учли 🙂";
+      else if (score <= 4) msg = `Суммарный риск: <b>${score} из 19</b>. Низкий уровень — базовых привычек достаточно.`;
+      else if (score <= 10) msg = `Суммарный риск: <b>${score} из 19</b>. Средний уровень — стоит закрыть 2–3 пункта из чек-листа ниже.`;
+      else msg = `Суммарный риск: <b>${score} из 19</b>. Высокий уровень — мошеннику легко собрать о вас профиль. Начните с паролей и 2FA.`;
+      result.innerHTML = msg;
+      showToast("Оценка обновлена");
+    })
+  );
+
+  // Чек-лист с сохранением
+  const list = document.getElementById("checklistEl");
+  const fill = document.getElementById("progressFill");
+  const label = document.getElementById("progressLabel");
+  function refresh() {
+    const items = [...list.children];
+    const done = items.filter(li => li.classList.contains("done")).length;
+    fill.style.width = (done / items.length * 100) + "%";
+    label.textContent = `Выполнено ${done} из ${items.length}`;
+    if (done === items.length) showToast("Чек-лист полностью пройден! 🔐");
+  }
+  list.querySelectorAll("li").forEach((li, i) => {
+    if (localStorage.getItem("trace-item-" + i) === "1") li.classList.add("done");
+    li.addEventListener("click", () => {
+      li.classList.toggle("done");
+      localStorage.setItem("trace-item-" + i, li.classList.contains("done") ? "1" : "0");
+      refresh();
+    });
+  });
+  refresh();
+
+  // Тост
+  let toastTimer;
+  function showToast(text) {
+    const t = document.getElementById("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+</script>
+</body>
+</html>

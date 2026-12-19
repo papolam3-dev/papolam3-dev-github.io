@@ -1,0 +1,18 @@
+.cont1{
+    display: flex;
+    justify-content: space-around;
+    background-color: #47b9f7;
+    padding: 20px;
+    border: 2px solid rgb(39, 71, 255)9f7;
+}
+
+.box{
+    width: 80px;
+    height: 80px;
+    background-color: #0f85b0;
+    color: #f0f0f0;
+    text-align: center;
+    line-height: 80px;
+    font-weight: bold;
+    border-radius: 8px;
+}

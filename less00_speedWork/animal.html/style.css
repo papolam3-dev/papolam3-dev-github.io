@@ -1,0 +1,16 @@
+/* Базовые стили для всей страницы */
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;        /* Внешний отступ */
+    padding: 0;       /* Внутренний отступ */
+    background: #f5f5f5;
+}
+
+/* Шапка */
+header{
+    background: #4caf50;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}

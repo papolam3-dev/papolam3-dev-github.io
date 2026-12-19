@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { margin: 0; padding: 0; }
+
+  /* Горизонтальный баннер */
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px;
+    box-sizing: border-box;
+    overflow: hidden; /* чтобы «вытекающие» элементы не ломали верстку */
+  }
+
+  /* Градиент, который выглядит как «продолжение по бокам» */
+  .banner-bg {
+    position: absolute;
+    top: 0;
+    left: -20%; /* выносим влево за край */
+    right: -20%; /* и вправо за край */
+    bottom: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, #3d0a5c 0%, #7a1fa2 30%, #a855d8 60%, #c76fe0 100%);
+  }
+
+  /* Затемнение, чтобы текст читался */
+  .banner-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  /* Контент поверх фона */
+  .banner-content {
+    position: relative;
+    z-index: 3;
+    max-width: 600px;
+  }
+
+  .avatar-placeholder {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 3px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 48px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px);
+  }
+
+  h1 {
+    font-family: Arial, sans-serif;
+    font-size: 64px;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  }
+
+  h1 span {
+    background: linear-gradient(to right, #ff9ce8, #e88bf5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p {
+    font-size: 24px;
+    color: rgba(255,255,255,0.9);
+    margin-top: 15px;
+  }
+
+  /* Декоративные «вытекающие» формы по бокам */
+  .side-shape {
+    position: absolute;
+    top: 50%;
+    width: 400px;
+    height: 400px;
+    transform: translateY(-50%);
+    z-index: 0;
+    opacity: 0.6;
+    filter: blur(20px);
+  }
+  .left-shape {
+    left: -150px;
+    background: #ff4dd2;
+  }
+  .right-shape {
+    right: -150px;
+    background: #7a1fa2;
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero-banner">
+    <!-- Цвет по бокам продолжается через этот блок -->
+    <div class="banner-bg"></div>
+
+    <!-- Декоративные пятна по краям -->
+    <div class="side-shape left-shape"></div>
+    <div class="side-shape right-shape"></div>
+
+    <!-- Затемнение для читаемости -->
+    <div class="banner-overlay"></div>
+
+    <!-- Контент -->
+    <div class="banner-content">
+      <div class="avatar-placeholder">🎮</div>
+      <h1>Artem.<span>ai</span></h1>
+      <p>Твой цифровой стиль. Современный взгляд. Энергия будущего.</p>
+    </div>
+
+    <!-- Сюда можно поставить реальное фото или сгенерированный аватар -->
+    <!-- <img src="avatar.png" class="real-avatar" style="width:200px; border-radius:50%;"> -->
+  </div>
+
+</body>
+</html>

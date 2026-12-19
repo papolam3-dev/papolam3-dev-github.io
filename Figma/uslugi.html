@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prisma — Услуги</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #3d0a5c 0%, #7a1fa2 40%, #a855d8 70%, #c76fe0 100%);
+    min-height: 100vh;
+    color: #fff;
+  }
+
+  header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    width: 90px;
+    height: auto;
+  }
+
+  nav {
+    display: flex;
+    flex: 1;
+    justify-content: space-evenly;
+    margin-left: 15%;
+  }
+
+  nav a {
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    color: #5a1a8a;
+  }
+
+  .services {
+    padding-top: 140px;
+    padding-left: 60px;
+    padding-right: 60px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    flex: 1;
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(10px);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 30px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .price {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+
+  .features {
+    list-style: none;
+    margin-bottom: 30px;
+  }
+
+  .features li {
+    font-size: 22px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .features li::before {
+    content: "✅";
+    font-size: 24px;
+  }
+
+  .features li:first-child::before {
+    content: "✨";
+    color: #ff4dd2;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #111;
+    background: linear-gradient(90deg, #ff9ce8, #e88bf5);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  .message {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    color: #3d0a5c;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 200;
+  }
+
+  .message.show {
+    opacity: 1;
+    visibility: visible;
+    top: 100px;
+  }
+
+  .page-indicator {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    font-size: 24px;
+    color: rgba(255,255,255,0.6);
+    z-index: 90;
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Prisma" class="logo">
+    <nav>
+      <a href="glavnaya.html">Главная</a>
+      <a href="kontakty.html">Контакты</a>
+      <a href="o_nas.html">О нас</a>
+      <a href="uslugi.html">Услуги</a>
+    </nav>
+  </header>
+
+  <div class="page-indicator">2///</div>
+
+  <main class="services">
+
+    <div class="card">
+      <img src="img/Rectangle 3.png" alt="Gazan" class="card-img">
+      <div class="card-body">
+        <div>
+          <div class="price">1200$ / абонемент</div>
+          <ul class="features">
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="selectService('1200\$')">Выбрать</button>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <img src="img/Rectangle 3.png" alt="Gazan" class="card-img">
+      <div class="card-body">
+        <div>
+          <div class="price">500$ / абонемент</div>
+          <ul class="features">
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="selectService('500\$')">Выбрать</button>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <img src="img/Rectangle 3.png" alt="Gazan" class="card-img">
+      <div class="card-body">
+        <div>
+          <div class="price">150$ / абонемент</div>
+          <ul class="features">
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+            <li>Вечер, который запомнится на сцене</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="selectService('150\$')">Выбрать</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="message" id="selectionMessage"></div>
+
+
+<script>
+  function selectService(price) {
+    const messageEl = document.getElementById('selectionMessage');
+    messageEl.textContent = "Вы выбрали \${price} абонемент";
+    messageEl.classList.add('show');
+
+    setTimeout(() => {
+      messageEl.classList.remove('show');
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
